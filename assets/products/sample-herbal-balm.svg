@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#f2faf4"/>
+      <stop offset="1" stop-color="#eff5ff"/>
+    </linearGradient>
+    <linearGradient id="tin" x1="0" x2="1">
+      <stop stop-color="#bd8e4c"/>
+      <stop offset=".5" stop-color="#f2d89e"/>
+      <stop offset="1" stop-color="#a77736"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="108" cy="102" r="65" fill="#dcefe1"/>
+  <circle cx="530" cy="310" r="81" fill="#dcecff"/>
+  <path d="M65 287c36-67 80-95 131-84-5 54-49 85-131 84Zm52 38c38-67 79-94 127-85-7 54-50 86-127 85Z" fill="#8fc99e" opacity=".8"/>
+  <path d="M569 118c-37 60-77 82-120 72 10-50 50-78 120-72Z" fill="#8fc99e" opacity=".72"/>
+  <ellipse cx="325" cy="344" rx="148" ry="18" fill="#78937f" opacity=".18"/>
+  <rect x="218" y="193" width="216" height="126" rx="28" fill="#f7f2e3" stroke="#b9a980" stroke-width="4"/>
+  <rect x="208" y="166" width="236" height="47" rx="18" fill="url(#tin)" stroke="#a77736" stroke-width="4"/>
+  <rect x="238" y="226" width="176" height="72" rx="14" fill="#eaf3e7"/>
+  <path d="M285 264c19-32 43-40 68-32-9 27-31 39-68 32Zm21 14c16-25 34-32 54-26-7 21-26 30-54 26Z" fill="#63966a"/>
+  <text x="326" y="245" fill="#34443a" font-family="Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">SAMPLE</text>
+  <text x="326" y="311" fill="#526071" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" text-anchor="middle">ILLUSTRATION</text>
+</svg>
