@@ -559,3 +559,42 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+    /* New appointment enquiry chips, validation, branch selector & staff admin */
+    .req-note { font-size: .85rem; color: var(--muted); margin: 0 0 14px; }
+    .star { color: #b3261e; margin-left: 2px; }
+    .opt { font-weight: 500; color: var(--muted); font-size: .88rem; }
+    .err { display: none; color: #b3261e; font-size: .82rem; font-weight: 600; margin-top: 5px; }
+    .err.show { display: block; }
+    .field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #b3261e; }
+    .chips-fieldset { border: 0; padding: 0; margin: 0; }
+    .chips-fieldset legend { font-weight: 600; font-size: .92rem; margin-bottom: 8px; padding: 0; color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+    .chips label {
+      margin: 0; font-weight: 600; font-size: .86rem; padding: 8px 14px;
+      border: 1.5px solid #dfd7ee; border-radius: 999px; cursor: pointer;
+      background: #fcfbff; color: var(--ink); transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .chips label:hover { border-color: var(--primary, #5e1d5f); }
+    .chips input:checked + label { background: #5e1d5f; border-color: #5e1d5f; color: #fff; }
+    .chips input:focus-visible + label { outline: 3px solid #e9a23b; outline-offset: 2px; }
+    .wa-cta {
+      width: 100%; min-height: 50px; border: 0; border-radius: 14px;
+      background: #25d366; color: #0b2a16; font: inherit; font-weight: 800; font-size: 1rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+    }
+    .wa-cta:hover { filter: brightness(.95); }
+    .branch-card { margin-top: 16px; padding: 16px; border: 1.5px solid #5e1d5f; border-radius: 16px; background: #fcfbff; }
+    .branch-card p.branch-title { margin: 0 0 10px; font-weight: 700; color: var(--ink); }
+    .branch-grid { display: grid; gap: 8px; }
+    .branch-grid .btn { width: 100%; justify-content: center; }
+    .branch-status { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+    .staff-login-row { margin-top: 14px; text-align: right; font-size: .88rem; }
+    .staff-login-row a, .admin-section .staff-back { color: var(--muted); text-decoration: underline; font-weight: 600; }
+    .admin-section { padding: 42px 0; background: #fcfbff; border-top: 1px solid #e9e3f5; }
+    .admin-card { max-width: 680px; margin: 0 auto; padding: clamp(22px, 4vw, 34px); border: 1px solid #e9e3f5; border-radius: 24px; background: #fff; box-shadow: 0 16px 40px -24px rgba(45, 22, 66, .18); }
+    .admin-card h2 { margin: 12px 0 14px; font-size: 1.5rem; }
+    .admin-card h3 { margin: 0 0 12px; font-size: 1.2rem; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+    .btn-ghost { background: transparent; color: #5e1d5f; border: 1.5px solid #5e1d5f; }
+    [hidden] { display: none !important; }

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5E1D5F">
+<meta name="description" content="Book an appointment or online doctor consultation at Ruthra Clinic (Thiruvacondanur branch, RH Pharmacy branch, or Online consultation) via WhatsApp.">
+<title>Appointment Booking | Ruthra Clinic</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF7F2;
+    --surface: #FFFFFF;
+    --plum: #5E1D5F;
+    --plum-deep: #431145;
+    --saffron: #E9A23B;
+    --sage: #7E9C86;
+    --ink: #2B2330;
+    --muted: #6E6572;
+    --line: #E4DCE6;
+    --error: #B3261E;
+    --focus: #E9A23B;
+    --shadow: 0 12px 32px -18px rgba(67, 17, 69, 0.22);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1C1420;
+      --surface: #261C2C;
+      --plum: #D9A4DB;
+      --plum-deep: #F0D2F2;
+      --saffron: #F0B653;
+      --sage: #9DBBA3;
+      --ink: #F4EEF5;
+      --muted: #B7AABB;
+      --line: #3D3145;
+      --error: #FF8A80;
+      --focus: #F0B653;
+      --shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.55);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1C1420;
+    --surface: #261C2C;
+    --plum: #D9A4DB;
+    --plum-deep: #F0D2F2;
+    --saffron: #F0B653;
+    --sage: #9DBBA3;
+    --ink: #F4EEF5;
+    --muted: #B7AABB;
+    --line: #3D3145;
+    --error: #FF8A80;
+    --focus: #F0B653;
+    --shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+  }
+
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 18px 18px 48px;
+  }
+
+  /* Top site navigation */
+  .top-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--plum);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .back-home:hover { text-decoration: underline; }
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .quick-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .quick-nav a:hover { color: var(--plum); text-decoration: underline; }
+
+  /* Header */
+  .clinic {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 2px 20px;
+  }
+  .mark {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--saffron);
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+  .clinic-name {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+    color: var(--plum-deep);
+  }
+  .clinic-sub {
+    display: inline-block;
+    text-decoration: none;
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .clinic-sub:hover { text-decoration: underline; color: var(--plum); }
+
+  /* Intro */
+  .intro h1 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(32px, 8vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+    color: var(--plum-deep);
+  }
+  .intro p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 40ch;
+  }
+
+  /* Form card */
+  form {
+    margin-top: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 20px 26px;
+    box-shadow: var(--shadow);
+  }
+  .admin form {
+    margin-top: 12px;
+    box-shadow: none;
+    padding: 18px 16px;
+  }
+  .req-note { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+
+  .field { margin-bottom: 18px; }
+  label {
+    display: block;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .opt { font-weight: 500; color: var(--muted); font-size: 14px; }
+  .star { color: var(--error); margin-left: 2px; }
+
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-height: 48px;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.15s ease;
+  }
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                      linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 36px;
+  }
+  textarea { resize: vertical; min-height: 96px; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible,
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--plum); }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+  .err {
+    display: none;
+    color: var(--error);
+    font-size: 13px;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+  .err.show { display: block; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 420px) { .pair { grid-template-columns: 1fr; } }
+
+  /* Choice chips for visit type */
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  legend { font-weight: 700; font-size: 15px; margin-bottom: 8px; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips label {
+    margin: 0;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    background: var(--paper);
+    color: var(--ink);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .chips label:hover { border-color: var(--plum); }
+  .chips input:checked + label {
+    background: var(--plum);
+    border-color: var(--plum);
+    color: var(--surface);
+  }
+  .chips input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* Submit */
+  .cta {
+    width: 100%;
+    min-height: 54px;
+    border: 0;
+    border-radius: 14px;
+    background: #25D366;
+    color: #0B2A16;
+    font: inherit;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: filter 0.15s ease, transform 0.1s ease;
+  }
+  .cta:hover { filter: brightness(0.95); }
+  .cta:active { transform: translateY(1px); }
+  .cta svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .assure { font-size: 14px; color: var(--muted); margin: 14px 2px 0; text-align: center; }
+
+  .note {
+    margin: 22px 0 0;
+    padding: 16px 18px;
+    border-left: 3px solid var(--sage);
+    background: var(--surface);
+    border-radius: 0 12px 12px 0;
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .done {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--sage);
+    font-size: 14px;
+  }
+  .done.show { display: block; }
+
+  .branch-card {
+    margin-top: 16px;
+    padding: 18px;
+    border: 1.5px solid var(--plum);
+    border-radius: 16px;
+    background: var(--paper);
+  }
+  .branch-title {
+    margin: 0 0 12px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--plum-deep);
+  }
+  .branch-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .branch-status {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 26px;
+    line-height: 1.7;
+  }
+  footer strong { color: var(--ink); font-weight: 700; }
+
+  .staff { color: var(--muted); text-decoration: underline; }
+  .admin {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+  }
+  .admin h2 {
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    margin: 14px 0 14px;
+    color: var(--plum-deep);
+  }
+  .btn {
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--plum);
+    background: var(--plum);
+    color: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn.ghost { background: transparent; color: var(--plum); }
+  .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; }
+  .card-row { padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .muted { color: var(--muted); }
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    form { animation: rise 0.5s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="top-nav" aria-label="Site navigation">
+    <a class="back-home" href="index.html">← Back to Ruthra Clinic</a>
+    <div class="quick-nav">
+      <a href="treatments.html">Treatments</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header class="clinic">
+    <img class="mark" src="assets/brand/ruthra-clinic-logo.jpg" width="54" height="54" alt="Ruthra Clinic logo">
+    <div>
+      <p class="clinic-name">Ruthra Clinic</p>
+      <a class="clinic-sub" href="https://ruthraclinic.com" target="_blank" rel="noopener noreferrer">ruthraclinic.com</a>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h1>Appointment enquiry</h1>
+    <p>Tell us a little about yourself. Our team will get back to you about your visit.</p>
+  </section>
+
+  <form id="enquiry" novalidate>
+    <p class="req-note"><span class="star">*</span> Required fields</p>
+
+    <div class="field">
+      <label for="name">Patient name<span class="star">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter full name" required>
+      <div class="err" id="name-err">Please enter the patient's name.</div>
+    </div>
+
+    <div class="pair">
+      <div class="field">
+        <label for="age">Age (years)<span class="star">*</span></label>
+        <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" placeholder="e.g. 35" required>
+        <div class="err" id="age-err">Enter an age between 0 and 120.</div>
+      </div>
+      <div class="field">
+        <label for="gender">Gender<span class="star">*</span></label>
+        <select id="gender" name="gender" required>
+          <option value="">Select</option>
+          <option>Female</option>
+          <option>Male</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+        <div class="err" id="gender-err">Choose an option.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone number<span class="star">*</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Enter phone number" required>
+      <div class="err" id="phone-err">Enter a valid phone number with at least 10 digits.</div>
+    </div>
+
+    <div class="field">
+      <label for="wa">WhatsApp number <span class="opt">(optional)</span></label>
+      <input id="wa" name="wa" type="tel" inputmode="tel" placeholder="If different from phone">
+    </div>
+
+    <div class="field">
+      <label for="address">Address<span class="star">*</span></label>
+      <textarea id="address" name="address" rows="3" placeholder="Enter your address" required></textarea>
+      <div class="err" id="address-err">Please add your address.</div>
+    </div>
+
+    <fieldset>
+      <legend>What would you like help with?<span class="star">*</span></legend>
+      <div class="chips" role="radiogroup" aria-describedby="treat-err">
+        <input type="radio" id="t1" name="treatment" value="Asthma">
+        <label for="t1">Asthma</label>
+        <input type="radio" id="t2" name="treatment" value="Kidney Stones">
+        <label for="t2">Kidney Stones</label>
+        <input type="radio" id="t3" name="treatment" value="Arthritis">
+        <label for="t3">Arthritis</label>
+        <input type="radio" id="t4" name="treatment" value="Piles">
+        <label for="t4">Piles</label>
+        <input type="radio" id="t5" name="treatment" value="Skin Diseases">
+        <label for="t5">Skin Diseases</label>
+        <input type="radio" id="t6" name="treatment" value="Hair Problems">
+        <label for="t6">Hair Problems</label>
+        <input type="radio" id="t7" name="treatment" value="Infertility">
+        <label for="t7">Infertility</label>
+        <input type="radio" id="t8" name="treatment" value="Digestive Problems">
+        <label for="t8">Digestive Problems</label>
+        <input type="radio" id="t9" name="treatment" value="General consultation">
+        <label for="t9">General consultation</label>
+        <input type="radio" id="t11" name="treatment" value="Impotency">
+        <label for="t11">Impotency</label>
+        <input type="radio" id="t10" name="treatment" value="Others">
+        <label for="t10">Others</label>
+      </div>
+      <div class="err" id="treat-err">Choose the area you want to enquire about.</div>
+    </fieldset>
+
+    <div class="pair">
+      <div class="field">
+        <label for="date">Preferred date<span class="star">*</span></label>
+        <input id="date" name="date" type="date" required>
+        <div class="err" id="date-err">Choose a preferred date.</div>
+      </div>
+      <div class="field">
+        <label for="time">Preferred time<span class="star">*</span></label>
+        <input id="time" name="time" type="time" required>
+        <div class="err" id="time-err">Choose a preferred time.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="msg">Message <span class="opt">(optional)</span></label>
+      <textarea id="msg" name="msg" rows="4" placeholder="Anything else you'd like us to know?"></textarea>
+    </div>
+
+    <p class="assure">Your questions matter. Our care team will listen, answer your concerns, and help you choose the next step.</p>
+
+    <button class="cta" type="submit">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A9 9 0 1 1 8.3 19.6L3 21z"/><path d="M9 10c0 2.8 2.2 5 5 5l1-1.2-2-1-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-1-2L9 10z" fill="currentColor" stroke="none"/></svg>
+      Continue in WhatsApp
+    </button>
+    <p class="done" id="done" role="status"></p>
+    <div id="branch-card" class="branch-card" hidden>
+      <p class="branch-title">Choose where to send your enquiry</p>
+      <div class="branch-grid">
+        <button class="btn" type="button" data-wa="919682926829">Thiruvacondanur branch</button>
+        <button class="btn" type="button" data-wa="919597745053">RH Pharmacy branch</button>
+        <button class="btn" type="button" data-wa="919626361797">Online doctor consultation</button>
+      </div>
+      <p class="branch-status" id="branch-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <blockquote class="note">
+    Taking care of yourself starts with one small step. Our team is here to listen and guide you with care.
+  </blockquote>
+
+  <footer>
+    <a class="staff" href="#admin">Staff login</a> · <a class="staff" href="contact.html">Clinic contact &amp; map</a>
+  </footer>
+
+  <section id="admin" class="admin" hidden>
+    <a class="staff" href="#">← Back to enquiry form</a>
+    <div id="login-view">
+      <h2>Admin login</h2>
+      <form id="login-form" novalidate>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" placeholder="Enter password">
+        <div class="err" id="pw-err">Incorrect password.</div>
+        <button class="btn" type="submit" style="margin-top:12px;width:100%">Log in</button>
+      </form>
+    </div>
+    <div id="panel-view" hidden>
+      <h2>Send a message</h2>
+      <div class="admin-actions">
+        <button class="btn ghost" type="button" id="logout">Log out</button>
+      </div>
+      <form id="send-form" novalidate style="margin-bottom:18px">
+        <label for="paste">Paste the enquiry</label>
+        <textarea id="paste" rows="6" placeholder="Paste the appointment enquiry here"></textarea>
+        <div class="err" id="paste-err">This does not look like an enquiry. Paste the full text, including the Patient line.</div>
+        <button class="btn ghost" type="button" id="make-msg" style="margin-top:10px;width:100%">Generate reply</button>
+        <label for="sn" style="margin-top:16px">Patient name</label>
+        <input id="sn" type="text" placeholder="Patient name">
+        <label for="sp" style="margin-top:12px">WhatsApp number (with country code)</label>
+        <input id="sp" type="tel" inputmode="tel" placeholder="e.g. 919682926829">
+        <div class="err" id="sp-err">Enter a number with country code and at least 10 digits.</div>
+        <label for="sm" style="margin-top:12px">Reply message</label>
+        <textarea id="sm" rows="8" placeholder="Type the message for the patient"></textarea>
+        <div class="err" id="sm-err">Write a message.</div>
+        <button class="btn" type="submit" style="margin-top:12px;width:100%">Send on WhatsApp</button>
+        <p class="req-note" id="send-status" style="margin-top:10px;margin-bottom:0"></p>
+      </form>
+
+      <form id="order-form" novalidate style="margin-top:26px;padding-top:18px;border-top:1px solid var(--line)">
+        <h3 style="font-family:Fraunces,Georgia,serif;color:var(--plum-deep);margin:0 0 12px;font-size:20px">Product order (cash on delivery)</h3>
+        <label for="od">Order date</label>
+        <input id="od" type="date">
+        <label for="op" style="margin-top:12px">Product name<span class="star">*</span></label>
+        <input id="op" type="text" placeholder="Enter product name">
+        <div class="err" id="op-err">Enter the product name.</div>
+        <div class="pair" style="margin-top:12px">
+          <div>
+            <label for="ot">Total charge (₹)<span class="star">*</span></label>
+            <input id="ot" type="number" inputmode="decimal" min="0" placeholder="e.g. 500">
+            <div class="err" id="ot-err">Enter the total charge.</div>
+          </div>
+          <div>
+            <label for="oq">Quantity</label>
+            <input id="oq" type="number" inputmode="numeric" min="1" value="1">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="or">Amount received (₹)</label>
+          <input id="or" type="number" inputmode="decimal" min="0" value="0">
+        </div>
+        <label for="on" style="margin-top:12px">Customer name<span class="star">*</span></label>
+        <input id="on" type="text" placeholder="Enter customer name">
+        <div class="err" id="on-err">Enter the customer name.</div>
+        <label for="ophone" style="margin-top:12px">Customer phone<span class="star">*</span></label>
+        <input id="ophone" type="tel" inputmode="tel" placeholder="Enter phone number">
+        <div class="err" id="ophone-err">Enter the customer's phone number.</div>
+        <label for="oaddr" style="margin-top:12px">Delivery address<span class="star">*</span></label>
+        <textarea id="oaddr" rows="3" placeholder="Enter delivery address"></textarea>
+        <div class="err" id="oaddr-err">Enter the delivery address.</div>
+        <label for="onote" style="margin-top:12px">Notes <span class="opt">(optional)</span></label>
+        <textarea id="onote" rows="3">Your delivery will reach soon!</textarea>
+        <button class="btn" type="submit" style="margin-top:14px;width:100%">Send order on WhatsApp</button>
+        <p class="req-note" id="order-status" style="margin-top:10px;margin-bottom:0"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+  const CLINIC_WHATSAPP = "919682926829";
+
+  // Pre-fill treatment if ?treatment=... is passed in the URL
+  (function prefillTreatment() {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("treatment");
+    if (!t) return;
+    const match = Array.from(document.querySelectorAll('input[name="treatment"]'))
+      .find(el => el.value.toLowerCase() === t.trim().toLowerCase());
+    if (match) match.checked = true;
+  })();
+
+  // Set minimum date to today for preferred date
+  (function setMinDate() {
+    const dateInput = document.getElementById("date");
+    if (dateInput) dateInput.min = new Date().toLocaleDateString("en-CA");
+  })();
+
+  function showBranchChoice(message) {
+    const card = document.getElementById("branch-card");
+    card.dataset.message = message;
+    card.hidden = false;
+    document.getElementById("done").classList.remove("show");
+    document.getElementById("branch-status").textContent = "";
+    card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    card.querySelector("button").focus();
+  }
+
+  document.querySelectorAll("[data-wa]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const msg = document.getElementById("branch-card").dataset.message || "";
+      const status = document.getElementById("branch-status");
+      const link = document.createElement("a");
+      link.href = "https://wa.me/" + btn.dataset.wa + "?text=" + encodeURIComponent(msg);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Tap here to open WhatsApp";
+      link.style.color = "var(--plum)";
+      link.style.fontWeight = "700";
+      status.textContent = "WhatsApp opens with the enquiry ready to send.";
+      status.appendChild(document.createElement("br"));
+      status.appendChild(link);
+      link.click();
+    });
+  });
+
+  const form = document.getElementById("enquiry");
+  const done = document.getElementById("done");
+
+  const rules = {
+    name:    { el: "name",    ok: v => v.trim().length >= 2 },
+    age:     { el: "age",     ok: v => v !== "" && +v >= 0 && +v <= 120 },
+    gender:  { el: "gender",  ok: v => v !== "" },
+    phone:   { el: "phone",   ok: v => (v.replace(/\D/g, "").length >= 10) },
+    address: { el: "address", ok: v => v.trim().length >= 5 },
+    date:    { el: "date",    ok: v => v !== "" },
+    time:    { el: "time",    ok: v => v !== "" },
+  };
+
+  function setError(id, show) {
+    const input = document.getElementById(id);
+    const err = document.getElementById(id + "-err");
+    if (input) input.setAttribute("aria-invalid", show ? "true" : "false");
+    if (err) err.classList.toggle("show", show);
+  }
+
+  function validate(focusFirst = true) {
+    let firstBad = null;
+    for (const key in rules) {
+      const input = document.getElementById(rules[key].el);
+      const bad = !rules[key].ok(input.value);
+      setError(rules[key].el, bad);
+      if (bad && !firstBad) firstBad = input;
+    }
+    const treatment = form.querySelector('input[name="treatment"]:checked');
+    document.getElementById("treat-err").classList.toggle("show", !treatment);
+    if (!treatment && !firstBad) firstBad = form.querySelector('input[name="treatment"]');
+    if (firstBad && focusFirst) firstBad.focus();
+    return !firstBad;
+  }
+
+  for (const key in rules) {
+    const input = document.getElementById(rules[key].el);
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true" && rules[key].ok(input.value)) {
+        setError(rules[key].el, false);
+      }
+    });
+  }
+  form.querySelectorAll('input[name="treatment"]').forEach(r =>
+    r.addEventListener("change", () => document.getElementById("treat-err").classList.remove("show"))
+  );
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    done.classList.remove("show");
+    if (!validate()) return;
+
+    const d = new FormData(form);
+    const val = k => (d.get(k) || "").toString().trim();
+    const dateText = val("date")
+      ? new Date(val("date") + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })
+      : "Flexible";
+
+    const lines = [
+      "Appointment enquiry",
+      "",
+      "Patient: " + val("name"),
+      "Age: " + val("age"),
+      "Gender: " + val("gender"),
+      "Phone: " + val("phone"),
+      "WhatsApp: " + (val("wa") || "Same as phone"),
+      "Address: " + val("address"),
+      "Treatment: " + val("treatment"),
+      "Preferred date: " + dateText,
+      "Preferred time: " + (val("time") || "Any time"),
+      "Message: " + (val("msg") || "-"),
+    ];
+
+    showBranchChoice(lines.join("\n"));
+  });
+
+  // Admin panel
+  const ADMIN_PASSWORD = "raga1234";
+  const adminEl = document.getElementById("admin");
+  const loginView = document.getElementById("login-view");
+  const panelView = document.getElementById("panel-view");
+  let authed = false;
+
+  function showAdmin() {
+    const open = location.hash === "#admin";
+    adminEl.hidden = !open;
+    if (!open) return;
+    loginView.hidden = authed;
+    panelView.hidden = !authed;
+    if (!authed) document.getElementById("pw").focus();
+  }
+
+  document.getElementById("send-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const phoneEl = document.getElementById("sp");
+    const msgEl = document.getElementById("sm");
+    const digits = phoneEl.value.replace(/\D/g, "");
+    const badPhone = digits.length < 10;
+    const badMsg = msgEl.value.trim() === "";
+    document.getElementById("sp-err").classList.toggle("show", badPhone);
+    document.getElementById("sm-err").classList.toggle("show", badMsg);
+    if (badPhone || badMsg) return;
+    const url = "https://wa.me/" + digits + "?text=" + encodeURIComponent(msgEl.value.trim());
+    const status = document.getElementById("send-status");
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Tap here to open WhatsApp";
+    a.style.color = "var(--plum)";
+    a.style.fontWeight = "700";
+    status.textContent = "WhatsApp opens with the message ready. Press send there.";
+    status.appendChild(document.createElement("br"));
+    status.appendChild(a);
+    a.click();
+  });
+
+  document.getElementById("make-msg").addEventListener("click", () => {
+    const text = document.getElementById("paste").value;
+    const get = k => {
+      const m = text.match(new RegExp("^\\s*" + k + "\\s*:\\s*(.*)$", "mi"));
+      return m ? m[1].trim() : "";
+    };
+    const errEl = document.getElementById("paste-err");
+    const name = get("Name") || get("Patient name") || get("Patient");
+    if (!text.trim()) { errEl.classList.add("show"); return; }
+    errEl.classList.remove("show");
+    document.getElementById("sn").value = name;
+    const treatment = get("Treatment") || get("Help needed with");
+    const date = get("Preferred date");
+    const time = get("Preferred time");
+    const fmtDate = s => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+      if (!m) return s || "[date]";
+      const d = new Date(+m[1], +m[2] - 1, +m[3]);
+      return d.toLocaleDateString("en-GB", { weekday: "long" }) + ", " + d.getDate() + " " +
+        d.toLocaleDateString("en-GB", { month: "long" }) + " " + d.getFullYear();
+    };
+    const fmtTime = s => {
+      const m = /^(\d{1,2}):(\d{2})/.exec(s || "");
+      if (!m) return s || "[time]";
+      const h = +m[1];
+      return ((h % 12) || 12) + ":" + m[2] + " " + (h >= 12 ? "PM" : "AM");
+    };
+    let num = get("WhatsApp").replace(/\D/g, "");
+    if (num.length < 10) num = get("Phone").replace(/\D/g, "");
+    if (num.length === 10) num = "91" + num;
+    document.getElementById("sp").value = num;
+
+    document.getElementById("sm").value =
+      [
+        "Hello " + (name || "[patient name]") + ",",
+        "",
+        "This message is from Ruthra Clinic. We have now confirmed your appointment.",
+        "",
+        "Appointment · Confirmed",
+        "Treatment · " + (treatment || "[treatment]"),
+        "Date · " + fmtDate(date),
+        "Time · " + fmtTime(time),
+        "",
+        "If you need to reschedule, please reply to this message.",
+        "",
+        "Kind regards,",
+        "Dr. Ragavendra Balaji",
+        "Ruthra Clinic"
+      ].join("\n");
+    document.getElementById("sp-err").classList.remove("show");
+    document.getElementById("sm-err").classList.remove("show");
+  });
+
+  document.getElementById("od").value = new Date().toLocaleDateString("en-CA");
+  const orderForm = document.getElementById("order-form");
+  const orderFields = [["op", "op-err"], ["ot", "ot-err"], ["on", "on-err"], ["ophone", "ophone-err"], ["oaddr", "oaddr-err"]];
+  orderFields.forEach(([id, err]) => {
+    document.getElementById(id).addEventListener("input", (e) => {
+      document.getElementById(err).classList.toggle("show", e.target.value.trim() === "");
+    });
+  });
+  orderForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let first = null;
+    for (const [id, err] of orderFields) {
+      const el = document.getElementById(id);
+      const bad = el.value.trim() === "";
+      document.getElementById(err).classList.toggle("show", bad);
+      if (bad && !first) first = el;
+    }
+    if (first) { first.focus(); return; }
+
+    const orderDateVal = document.getElementById("od").value;
+    const orderDate = orderDateVal ? new Date(orderDateVal + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "[order date]";
+    const product = document.getElementById("op").value.trim();
+    const total = Number(document.getElementById("ot").value) || 0;
+    const qty = Number(document.getElementById("oq").value) || 1;
+    const received = Number(document.getElementById("or").value) || 0;
+    const balance = total - received;
+    const customer = document.getElementById("on").value.trim();
+    const phoneRaw = document.getElementById("ophone").value.trim();
+    let num = phoneRaw.replace(/\D/g, "");
+    if (num.length === 10) num = "91" + num;
+    const address = document.getElementById("oaddr").value.trim();
+    const note = document.getElementById("onote").value.trim();
+
+    const message = [
+      "Order details – Ruthra Clinic", "",
+      "Order date: " + orderDate,
+      "Product: " + product,
+      "Quantity: " + qty,
+      "Customer name: " + customer,
+      "Phone: " + phoneRaw,
+      "Delivery address: " + address,
+      "Advance amount: ₹" + received,
+      "Balance: ₹" + balance,
+      "Total: ₹" + total, "",
+      "Note: " + note
+    ].join("\n");
+
+    const url = "https://wa.me/" + num + "?text=" + encodeURIComponent(message);
+    const status = document.getElementById("order-status");
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Tap here to open WhatsApp";
+    a.style.color = "var(--plum)";
+    a.style.fontWeight = "700";
+    status.textContent = "WhatsApp opens with the order ready to send.";
+    status.appendChild(document.createElement("br"));
+    status.appendChild(a);
+    a.click();
+  });
+
+  window.addEventListener("hashchange", showAdmin);
+  showAdmin();
+
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pw = document.getElementById("pw");
+    const ok = pw.value === ADMIN_PASSWORD;
+    document.getElementById("pw-err").classList.toggle("show", !ok);
+    pw.setAttribute("aria-invalid", ok ? "false" : "true");
+    if (ok) { authed = true; pw.value = ""; showAdmin(); }
+    else pw.focus();
+  });
+  document.getElementById("logout").addEventListener("click", () => {
+    authed = false;
+    showAdmin();
+  });
+</script>
+</body>
+</html>
